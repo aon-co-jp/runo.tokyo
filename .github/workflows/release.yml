@@ -51,6 +51,23 @@ jobs:
         with:
           name: runo-tokyo-windows-x86_64
           path: runo-tokyo-windows-x86_64.zip
+      - name: Build Windows installer (.exe, Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $dst = "target\release\runo-tokyo.exe"
+          if (-not (Test-Path $dst)) {
+            $built = Get-ChildItem -Recurse -Filter "runo-tokyo.exe" | Where-Object { $_.Directory.Name -eq "release" } | Select-Object -First 1
+            New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
+            Copy-Item $built.FullName $dst
+          }
+          $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" "/O$PWD\installer-out" "/Fruno-tokyo-windows-x86_64-setup" "installer\windows\runo.tokyo.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runo-tokyo-windows-x86_64-setup
+          path: installer-out/runo-tokyo-windows-x86_64-setup.exe
 
   release:
     name: GitHub Releaseへ添付
@@ -64,3 +81,4 @@ jobs:
           files: |
             runo-tokyo-linux-x86_64/runo-tokyo-linux-x86_64.tar.gz
             runo-tokyo-windows-x86_64/runo-tokyo-windows-x86_64.zip
+            runo-tokyo-windows-x86_64-setup/runo-tokyo-windows-x86_64-setup.exe
