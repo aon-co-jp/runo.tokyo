@@ -51,6 +51,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "addtopath"; Description: "Add {#MyAppName} to your PATH (current user) / {#MyAppName}をPATHへ追加(現在のユーザー)"; Flags: checkedonce
 
 [Files]
+Source: "..\..\static\*"; DestDir: "{app}\static"; Flags: ignoreversion recursesubdirs
 Source: "..\..\target\release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
