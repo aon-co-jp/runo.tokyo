@@ -74,7 +74,7 @@ releases/latest`も技術的には可能だが、未認証GitHub APIのレート
 ## 未実装(今後の拡張)
 
 - AI辞書のGoogleドライブ連携(ユーザー自身のGoogleドライブで辞書を管理)
-- PostgreSQL + aruaru-dbのデュアルDB構成
+- MongoDB + aruaru-dbのデュアルDB構成
 - バージョンレス/バージョン管理/Git管理のトライブリッド方式
 - Tauri 2.0デスクトップ版
 - ドローン空撮の実際の動画・YouTubeチャンネル(現状はプレースホルダー)
@@ -290,3 +290,7 @@ MPL-2.0(LICENSE参照)。 / MPL-2.0 (see LICENSE).
 **日本語**: 最新リリースに Windows 用 `.exe` インストーラー(x64、未署名)と SHA-256 を添付し、一時フォルダーへのインストールとアンインストールを確認しました。今後のタグはリリースの CI が作ります(ARM64 版は CI のビルドのみ確認)。同じ AppId(製品識別子)を保つので、新しい版を入れると旧版はその場で置き換わります。アンインストールは `{app}` フォルダーごと消さず、利用者のデータと設定を残します。
 
 **English**: A Windows `.exe` installer (x64, unsigned) with SHA-256 is attached to the latest release; install and uninstall into a temporary folder were verified. Future tags build it in the release CI (ARM64 was only build-checked). The AppId (product id) is stable, so installing a newer version replaces the old one in place. Uninstall no longer deletes the whole app folder, so user data and settings are kept.
+
+## DUAL DB
+
+Dual storage with aruaru-db and MongoDB is planned.
